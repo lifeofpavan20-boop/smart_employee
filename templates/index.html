@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Performance Prediction</title>
+</head>
+<body>
+    <h2>Employee Performance Prediction</h2>
+
+    <form action="/predict" method="POST">
+
+        Department:
+        <select name="department">
+            <option>IT</option>
+            <option>HR</option>
+            <option>Finance</option>
+            <option>Sales</option>
+            <option>Marketing</option>
+        </select><br><br>
+
+        Experience:
+        <input type="number" name="experience"><br><br>
+
+        Attendance:
+        <input type="number" name="attendance"><br><br>
+
+        Projects:
+        <input type="number" name="projects"><br><br>
+
+        Training:
+        <input type="number" name="training"><br><br>
+
+        Feedback:
+        <input type="number" step="0.1" name="feedback"><br><br>
+
+        <button type="submit">Predict</button>
+
+    </form>
+{% if prediction %}
+<h2>Predicted Performance: {{ prediction }}</h2>
+{% endif %}
+</body>
+</html>
